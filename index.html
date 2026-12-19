@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Blue Door — Thank You, Keighlagh!</title>
     <style>
-        /* =========================================================
-           BASE & COZY LITERARY WALL ATMOSPHERE (ZERO DEPENDENCIES)
-           ========================================================= */
+        
         :root {
             --wall-light: #FCF9F2;
             --wall-mid: #F3EBDC;
@@ -311,9 +309,22 @@
             transition: opacity 1.3s ease, transform 1.3s ease;
         }
 
+        .msg-signoff {
+            margin-top: -0.35rem;
+            font-size: clamp(0.86rem, 2.4vw, 0.96rem);
+            font-style: italic;
+            font-weight: 600;
+            color: #4A3216;
+            letter-spacing: 0.02em;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 1.3s ease, transform 1.3s ease;
+        }
+
         .msg-line-1.visible,
         .msg-line-2.visible,
-        .msg-footer.visible {
+        .msg-footer.visible,
+        .msg-signoff.visible {
             opacity: 1;
             transform: translateY(0);
         }
@@ -682,10 +693,11 @@
                             <p id="msgLine2" class="msg-line-2"></p>
                             <div id="dividerBottom" class="ornament-divider"></div>
                             <p id="msgFooter" class="msg-footer"></p>
+                            <p id="msgSignoff" class="msg-signoff"></p>
                         </div>
                     </div>
 
-                    <!-- 3D Left-Hinged Cerulean Blue Door -->
+                    <!-- Textured Cerulean / Royal Blue Door Leaf -->
                     <div
                         id="doorLeaf"
                         class="door-leaf"
@@ -1016,6 +1028,7 @@
         const msgLine1 = document.getElementById('msgLine1');
         const msgLine2 = document.getElementById('msgLine2');
         const msgFooter = document.getElementById('msgFooter');
+        const msgSignoff = document.getElementById('msgSignoff');
 
         let openCount = 0; // In-memory session state (resets on reload)
         let isBusy = false;
@@ -1059,13 +1072,15 @@
 
         function setRevealCopy(count) {
             if (count === 1) {
-                msgLine1.textContent = 'No hidden meaning behind this one...';
+                msgLine1.textContent = 'No hidden meaning behind this one, Keighlagh...';
                 msgLine2.textContent = "well, maybe just one: you're awesome!";
                 msgFooter.textContent = 'Thank you for a great ENGL 102 class!';
+                msgSignoff.textContent = '— With lots of thanks, Puru';
             } else {
                 msgLine1.textContent = 'Still close-reading the door?';
                 msgLine2.textContent = "You really are the best, Keighlagh!";
                 msgFooter.textContent = 'Wishing you a wonderful winter break!';
+                msgSignoff.textContent = '— Your favourite student, Puru';
             }
         }
 
@@ -1125,11 +1140,11 @@
                 msgLine2.classList.add('visible');
                 spawnSparkleBurst(18);
             }, line1Start + line2Delay);
-
-            // Footer note + close button
+            // Footer note + signature + close button
             schedule(() => {
                 dividerBottom.classList.add('visible');
                 msgFooter.classList.add('visible');
+                msgSignoff.classList.add('visible');
             }, line1Start + line2Delay + 1250);
 
             schedule(() => {
@@ -1151,7 +1166,7 @@
             msgLine1.classList.remove('visible');
             msgLine2.classList.remove('visible');
             msgFooter.classList.remove('visible');
-
+            msgSignoff.classList.remove('visible');
             // Swing door smoothly shut over 1.6s
             schedule(() => {
                 doorLeaf.classList.add('is-closing');
